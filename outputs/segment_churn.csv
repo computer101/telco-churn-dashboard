@@ -1,0 +1,29 @@
+segment,value,customers,churned_customers,churned_monthly_charges,share_of_customers,churn_rate,lift_vs_overall,share_of_churned_charges,priority
+Contract,Month-to-month,3875,1655,120847.1,0.5502,0.4271,1.6094,0.8686,Act first: high risk and large amount
+Dependents,No,4933,1543,115376.5,0.7004,0.3128,1.1787,0.8293,"Large amount, but not high risk"
+InternetService,Fiber optic,3096,1297,114300.05,0.4396,0.4189,1.5787,0.8215,Act first: high risk and large amount
+OnlineSecurity,No,3498,1461,112762.75,0.4967,0.4177,1.5739,0.8105,Act first: high risk and large amount
+TechSupport,No,3473,1446,110709.8,0.4931,0.4164,1.569,0.7957,Act first: high risk and large amount
+PaperlessBilling,Yes,4171,1400,109510.0,0.5922,0.3357,1.2648,0.7871,"Large amount, but not high risk"
+SeniorCitizenLabel,No,5901,1393,100711.25,0.8379,0.2361,0.8896,0.7239,"Large amount, but not high risk"
+Partner,No,3641,1200,85741.15,0.517,0.3296,1.242,0.6163,"Large amount, but not high risk"
+PaymentMethod,Electronic check,2365,1071,84288.75,0.3358,0.4529,1.7065,0.6058,Act first: high risk and large amount
+TenureBucket,0-12 m,2186,1037,68954.25,0.3104,0.4744,1.7876,0.4956,Act first: high risk and large amount
+Partner,Yes,3402,669,53389.7,0.483,0.1966,0.741,0.3837,Lower priority
+SeniorCitizenLabel,Yes,1142,476,38419.6,0.1621,0.4168,1.5707,0.2761,"High risk, smaller amount"
+PaperlessBilling,No,2872,469,29620.85,0.4078,0.1633,0.6154,0.2129,Lower priority
+TenureBucket,25-48 m,1594,325,27462.5,0.2263,0.2039,0.7683,0.1974,Lower priority
+TechSupport,Yes,2044,310,26119.45,0.2902,0.1517,0.5715,0.1877,Lower priority
+OnlineSecurity,Yes,2019,295,24066.5,0.2867,0.1461,0.5506,0.173,Lower priority
+Dependents,Yes,2110,326,23754.35,0.2996,0.1545,0.5822,0.1707,Lower priority
+TenureBucket,13-24 m,1024,294,23081.65,0.1454,0.2871,1.0819,0.1659,Lower priority
+InternetService,DSL,2421,459,22529.2,0.3437,0.1896,0.7144,0.1619,Lower priority
+PaymentMethod,Bank transfer (automatic),1544,258,20091.9,0.2192,0.1671,0.6297,0.1444,Lower priority
+TenureBucket,49-72 m,2239,213,19632.45,0.3179,0.0951,0.3585,0.1411,Lower priority
+PaymentMethod,Credit card (automatic),1522,232,17946.6,0.2161,0.1524,0.5744,0.129,Lower priority
+PaymentMethod,Mailed check,1612,308,16803.6,0.2289,0.1911,0.72,0.1208,Lower priority
+Contract,One year,1473,166,14118.45,0.2091,0.1127,0.4247,0.1015,Lower priority
+Contract,Two year,1695,48,4165.3,0.2407,0.0283,0.1067,0.0299,Lower priority
+TechSupport,No internet service,1526,113,2301.6,0.2167,0.074,0.279,0.0165,Lower priority
+OnlineSecurity,No internet service,1526,113,2301.6,0.2167,0.074,0.279,0.0165,Lower priority
+InternetService,No,1526,113,2301.6,0.2167,0.074,0.279,0.0165,Lower priority

@@ -48,6 +48,14 @@ What was checked in the raw data, what was found, what was decided and the proof
 | Tenure | Whole months the customer has been with the company |
 | `TenureBucket` | 0-12 m, 13-24 m, 25-48 m, 49-72 m, with both ends included |
 | `AddOnCount` | How many of these six the customer has: online security, online backup, device protection, tech support, streaming TV, streaming movies. Customers with no internet count as 0. |
+| Monthly charges of churned customers | The sum of `MonthlyCharges` for churned customers ($139,131). It is not called "revenue lost each month", because the churn period is uncertain. |
+| Lift | A group's churn rate divided by the overall rate (26.5%). 1.5 means it churns one and a half times as often as average. |
+| High risk | Lift of 1.5 or more. This limit is our choice: no group falls between 1.27 and 1.56. |
+| Large amount | The group holds 40% or more of the monthly charges of churned customers. Also our choice: no group falls between 38.4% and 49.5%. |
+
+**Groups overlap.** One customer belongs to a group in every segment, so amounts from different segments must not be added. The six "Act first" groups in `outputs/segment_churn.csv` would add up to 440% of the real total.
 
 ## How the result was checked
-A separate check, written without pandas, rebuilt all five new columns from the raw file and compared every row: 0 of 7,043 differed. The script was also given seven broken inputs (missing file, missing rows, unknown category, text in a number column, a blank for an existing customer, repeated ID, renamed column) and stopped with a clear message each time.
+For `scripts/01_clean.py`, a separate check, written without pandas, rebuilt all five new columns from the raw file and compared every row: 0 of 7,043 differed. The script was also given seven broken inputs (missing file, missing rows, unknown category, text in a number column, a blank for an existing customer, repeated ID, renamed column) and stopped with a clear message each time.
+
+For `scripts/02_segment_churn.py`, all 28 groups were counted again from the raw file without pandas, and none differed. The script also stopped with a clear message on five broken inputs (missing file, missing column, repeated ID, text in a number column, a churn flag of 2).
