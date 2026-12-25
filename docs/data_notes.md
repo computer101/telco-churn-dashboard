@@ -38,6 +38,12 @@ What was checked in the raw data, what was found, what was decided and the proof
 - **Decided:** keep the values, because "cannot have it" differs from "chose not to have it".
 - **Proof:** not needed, because no value was changed.
 
+### 6. Columns that repeat each other in the churn model
+- **Checked:** how far each model column can be predicted from the others. The variance inflation factor (VIF) measures this: 1 means no overlap, and above about 10 is usually a problem.
+- **Found:** with `MonthlyCharges` in the model, its VIF is 183 and the fibre odds ratio falls from 2.6 to 1.0. `TechSupport` and `OnlineSecurity` also repeat "No internet service", and `AddOnCount` counts both of them again.
+- **Decided:** leave out `MonthlyCharges`, treat "No internet service" as "No" inside the model only, and count just the other four add-ons.
+- **Proof:** the highest VIF is now 2.7, and the cross-validated AUC is 0.844 with or without `MonthlyCharges`.
+
 ## Definitions
 
 | Term | Meaning here |
@@ -52,6 +58,12 @@ What was checked in the raw data, what was found, what was decided and the proof
 | Lift | A group's churn rate divided by the overall rate (26.5%). 1.5 means it churns one and a half times as often as average. |
 | High risk | Lift of 1.5 or more. This limit is our choice: no group falls between 1.27 and 1.56. |
 | Large amount | The group holds 40% or more of the monthly charges of churned customers. Also our choice: no group falls between 38.4% and 49.5%. |
+| Odds | Chance of churning divided by chance of staying. A 20% chance is odds of 0.25. |
+| Odds ratio | How a factor multiplies the odds of churning, with the model's other factors held constant. Above 1 goes with higher churn, below 1 with lower. It is a pattern, not a cause. |
+| Recall | Of the customers who churned, the share the model flagged |
+| Precision | Of the customers the model flagged, the share who churned |
+| AUC | The chance that the model ranks a random churner above a random stayer. 0.5 is guessing and 1 is perfect. |
+| At or above the cut-off | Predicted risk of 30.8% or more. The cut-off was set to catch 75% of churners in the training customers. |
 
 **Groups overlap.** One customer belongs to a group in every segment, so amounts from different segments must not be added. The six "Act first" groups in `outputs/segment_churn.csv` would add up to 440% of the real total.
 
@@ -59,3 +71,5 @@ What was checked in the raw data, what was found, what was decided and the proof
 For `scripts/01_clean.py`, a separate check, written without pandas, rebuilt all five new columns from the raw file and compared every row: 0 of 7,043 differed. The script was also given seven broken inputs (missing file, missing rows, unknown category, text in a number column, a blank for an existing customer, repeated ID, renamed column) and stopped with a clear message each time.
 
 For `scripts/02_segment_churn.py`, all 28 groups were counted again from the raw file without pandas, and none differed. The script also stopped with a clear message on five broken inputs (missing file, missing column, repeated ID, text in a number column, a churn flag of 2).
+
+For `scripts/03_churn_model.py`, the model was rebuilt from the raw file with separate maths. This showed that scikit-learn's default solver stopped early and shifted odds ratios by up to 0.03, so the script now uses `newton-cholesky`, and all 17 match to within rounding. Across 20 other train/test splits, AUC ranged from 0.825 to 0.856 and recall from 71.9% to 79.1%. Running the script twice gives an identical file, and five broken inputs each stopped it with a clear message.
