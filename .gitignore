@@ -1,0 +1,27 @@
+# Data: kept local, README says where to download it
+data/raw/*
+data/processed/*
+
+# Databases
+*.db
+*.duckdb
+*.sqlite
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Code explainer notebooks (kept local)
+notebooks/explain_*.ipynb
+
+# Secrets
+.env
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
