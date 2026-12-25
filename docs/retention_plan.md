@@ -17,7 +17,7 @@ Each customer is in one group only, so the groups can be added together.
 
 ## What each action could bring
 
-Monthly charges kept, one-off cost and payback time, for three possible save rates:
+Monthly charges kept, one-off cost and payback time, for three possible save rates (from `scripts/04_retention_numbers.py`):
 
 | Save rate | 1. Annual contract | 2. Support and security | 3. Automatic payment |
 |---|---|---|---|
@@ -39,7 +39,7 @@ These are patterns, not proof of cause. People who choose a one-year contract ma
 
 Give the offer to a random half of each group, leave the other half alone, and compare churn after a period agreed in advance.
 
-**The groups are too small for a quick answer.** With half in each arm, a trial could reliably detect only a save rate of about 17% or more for action 1, 24% for action 2 and 43% for action 3. Detecting 10% for action 1 needs about 1,480 customers in each arm. So keep the trial open to new customers as they join, and don't read a small trial with no clear result as proof that the offer failed.
+**The groups are too small for a quick answer.** With half in each arm, a trial could reliably detect only a save rate of about 17% or more for action 1, 24% for action 2 and 43% for action 3. Detecting 10% for action 1 needs about 1,480 customers in each arm. These sizes use the usual standards of 80% power and 5% significance. So keep the trial open to new customers as they join, and don't read a small trial with no clear result as proof that the offer failed.
 
 **Launch fully only if** the offer group churns clearly less than the other half, and the payback time suits the budget owner.
 
